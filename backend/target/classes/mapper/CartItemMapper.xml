@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.sh.mapper.CartItemMapper">
+    <!-- 根据用户ID查询购物车商品列表 -->
+    <select id="selectByUserId" parameterType="java.lang.Long" resultType="com.campus.sh.entity.CartItem">
+        SELECT * FROM cart_item WHERE user_id = #{userId} ORDER BY created_at DESC
+    </select>
+    
+    <!-- 根据用户ID和商品ID查询购物车商品 -->
+    <select id="selectByUserIdAndItemId" parameterType="java.util.Map" resultType="com.campus.sh.entity.CartItem">
+        SELECT * FROM cart_item WHERE user_id = #{userId} AND item_id = #{itemId}
+    </select>
+    
+    <!-- 根据用户ID和商品ID删除购物车商品 -->
+    <delete id="deleteByUserIdAndItemId" parameterType="java.util.Map">
+        DELETE FROM cart_item WHERE user_id = #{userId} AND item_id = #{itemId}
+    </delete>
+</mapper>

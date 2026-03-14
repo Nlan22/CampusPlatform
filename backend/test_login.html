@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Test</title>
+</head>
+<body>
+    <h1>Login Test</h1>
+    <button onclick="testLogin()">Test Login</button>
+    <div id="result"></div>
+
+    <script>
+        function testLogin() {
+            const url = 'http://localhost:8081/api/auth/login';
+            const data = {
+                phone: '16578956589',
+                password: '123456'
+            };
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('result').innerHTML = `Response: ${data}`;
+            })
+            .catch(error => {
+                document.getElementById('result').innerHTML = `Error: ${error}`;
+            });
+        }
+    </script>
+</body>
+</html>

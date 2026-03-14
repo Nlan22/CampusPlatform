@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.sh.mapper.UserMapper">
+    <!-- 定义结果映射 -->
+    <resultMap id="UserResultMap" type="com.campus.sh.entity.User">
+        <id column="id" property="id"/>
+        <result column="password_hash" property="password"/>
+        <result column="email" property="email"/>
+        <result column="phone" property="phone"/>
+        <result column="nickname" property="nickname"/>
+        <result column="avatar_url" property="avatar"/>
+        <result column="role" property="role"/>
+        <result column="status" property="status"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="avatar_audit_status" property="avatarAuditStatus"/>
+        <result column="student_id" property="studentId"/>
+        <result column="qq" property="qq"/>
+    </resultMap>
+    
+    <!-- 根据手机号查询用户 -->
+    <select id="selectByPhone" parameterType="java.lang.String" resultMap="UserResultMap">
+        SELECT id, email, phone, password_hash, nickname, avatar_url, role, status, created_at, updated_at, avatar_audit_status, student_id, qq FROM user WHERE phone = #{phone}
+    </select>
+    
+    <!-- 根据邮箱查询用户 -->
+    <select id="selectByEmail" parameterType="java.lang.String" resultMap="UserResultMap">
+        SELECT id, email, phone, password_hash, nickname, avatar_url, role, status, created_at, updated_at, avatar_audit_status, student_id, qq FROM user WHERE email = #{email}
+    </select>
+    
+    <!-- 根据用户名查询用户 -->
+    <select id="selectByUsername" parameterType="java.lang.String" resultMap="UserResultMap">
+        SELECT id, email, phone, password_hash, nickname, avatar_url, role, status, created_at, updated_at, avatar_audit_status, student_id, qq FROM user WHERE phone = #{username}
+    </select>
+    
+    <!-- 查询所有用户 -->
+    <select id="selectAll" resultMap="UserResultMap">
+        SELECT id, email, phone, password_hash, nickname, avatar_url, role, status, created_at, updated_at, avatar_audit_status, student_id, qq FROM user ORDER BY created_at DESC
+    </select>
+    
+    <!-- 根据ID查询用户 -->
+    <select id="selectById" parameterType="java.lang.Long" resultMap="UserResultMap">
+        SELECT id, email, phone, password_hash, nickname, avatar_url, role, status, created_at, updated_at, avatar_audit_status, student_id, qq FROM user WHERE id = #{id}
+    </select>
+    <select id="selectByRole" resultType="com.campus.sh.entity.User"></select>
+</mapper>

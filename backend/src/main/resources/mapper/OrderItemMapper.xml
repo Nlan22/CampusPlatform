@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.sh.mapper.OrderItemMapper">
+    <!-- 根据订单ID查询订单商品列表 -->
+    <select id="selectByOrderId" parameterType="java.lang.Long" resultType="com.campus.sh.entity.OrderItem">
+        SELECT * FROM order_item WHERE order_id = #{orderId}
+    </select>
+    
+    <!-- 根据商品ID查询订单商品列表 -->
+    <select id="selectByItemId" parameterType="java.lang.Long" resultType="com.campus.sh.entity.OrderItem">
+        SELECT * FROM order_item WHERE item_id = #{itemId}
+    </select>
+</mapper>

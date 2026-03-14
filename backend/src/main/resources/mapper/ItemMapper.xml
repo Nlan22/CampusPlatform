@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.sh.mapper.ItemMapper">
+    <!-- 根据卖家ID查询商品 -->
+    <select id="selectBySellerId" parameterType="java.lang.Long" resultType="com.campus.sh.entity.Item">
+        SELECT * FROM item WHERE seller_id = #{sellerId} ORDER BY created_at DESC
+    </select>
+    
+    <!-- 按照状态查询商品 -->
+    <select id="selectByStatus" parameterType="com.campus.sh.enums.ItemStatus" resultType="com.campus.sh.entity.Item">
+        SELECT * FROM item WHERE status = #{status} ORDER BY created_at DESC
+    </select>
+    
+    <!-- 增加商品浏览量 -->
+    <update id="incrementViews" parameterType="java.lang.Long">
+        UPDATE item SET views = views + 1 WHERE id = #{itemId}
+    </update>
+</mapper>
